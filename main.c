@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/18 12:25:35 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/18 15:54:19 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ int	main(int argc, char **argv)
             ft_printf("%s\n", matrix[i]);
             i++;
         }
+        free(matrix);
     }
 	return (0);
 }

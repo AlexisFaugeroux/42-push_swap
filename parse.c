@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:28 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/18 15:51:18 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/18 15:58:40 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,7 @@ char	**ft_parse(int argc, char **argv)
 	if (!ft_every((void **)matrix, len, (int (*)(void *))ft_is_digits))
 	{
         ft_putstr_fd("Error\n", 2);
+        ft_free_matrix(matrix, len);
 		return (NULL);
 	}
     ft_foreach((void **)matrix, len, (void (*)(void *))ft_clean);
