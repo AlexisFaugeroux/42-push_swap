@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:28 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/18 15:58:40 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/18 17:08:44 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,28 @@ void    ft_clean(char *str)
     str[len_src] = '\0';
 }
 
+bool    ft_check_duplicates(char **matrix, size_t length)
+{
+    size_t i;
+    size_t j;
+
+    if (!matrix || length == 0)
+        return (false);
+    i = 0;
+    while (i < length)
+    {
+        j = i + 1;
+        while (j < length)
+        {
+            if (ft_strcmp(matrix[i], matrix[j]) == 0)
+                return (true);
+            j++;
+        }
+        i++;
+    }
+    return (false);
+}
+
 // Parse args list
 // If args list is in the form "45 3 98 ..." then split
 // and check for every element that the string contains only numbers
@@ -91,7 +113,8 @@ char	**ft_parse(int argc, char **argv)
 	if (!matrix)
 		return (NULL);
     len = ft_matrix_len(matrix);
-	if (!ft_every((void **)matrix, len, (int (*)(void *))ft_is_digits))
+	if (!ft_every((void **)matrix, len, (int (*)(void *))ft_is_digits)
+        || ft_check_duplicates(matrix, len))
 	{
         ft_putstr_fd("Error\n", 2);
         ft_free_matrix(matrix, len);
