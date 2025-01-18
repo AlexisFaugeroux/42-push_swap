@@ -6,17 +6,19 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:28 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/17 12:49:37 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/18 15:51:18 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
 #include "push_swap.h"
 
-bool	ft_is_str_digits(char *str)
+bool	ft_is_digits(char *str)
 {
 	if (!str)
 		return (false);
+    if (*str == '-' || *str == '+')
+        str++;
 	while (*str)
 	{
 		if (!ft_isdigit(*str))
@@ -26,7 +28,7 @@ bool	ft_is_str_digits(char *str)
 	return (true);
 }
 
-char	**ft_join_args(int argc, char **argv)
+char	**ft_join_args(char **argv)
 {
 	char	**matrix;
 	char	*join;
@@ -41,13 +43,36 @@ char	**ft_join_args(int argc, char **argv)
 	{
 		join = ft_strjoin(tmp, argv[i]);
 		free(tmp);
-		tmp = ft_strjoin(join, "\0");
+		tmp = ft_strjoin(join, " ");
 		free(join);
 		i++;
 	}
-	matrix = ft_split(join, ' ');
+	matrix = ft_split(tmp, ' ');
 	free(tmp);
 	return (matrix);
+}
+
+size_t  ft_matrix_len(char **matrix)
+{
+    size_t  len;
+
+    if (!matrix)
+        return (0);
+    len = 0;
+    while (matrix[len])
+        len++;
+    return (len);
+}
+
+void    ft_clean(char *str)
+{
+    size_t  len_src;
+
+    if (!str || *str != '+')
+        return ;
+    len_src = ft_strlen(str + 1);
+    ft_memmove(str, str + 1, len_src); 
+    str[len_src] = '\0';
 }
 
 // Parse args list
@@ -57,18 +82,20 @@ char	**ft_join_args(int argc, char **argv)
 char	**ft_parse(int argc, char **argv)
 {
 	char	**matrix;
-	int		i;
+    size_t  len;
 
 	if (argc == 2)
 		matrix = ft_split(argv[1], ' ');
 	else
-		matrix = ft_join_args(argc, argv);
+		matrix = ft_join_args(argv);
 	if (!matrix)
 		return (NULL);
-	if (!ft_every(matrix, ft_is_str_digits))
+    len = ft_matrix_len(matrix);
+	if (!ft_every((void **)matrix, len, (int (*)(void *))ft_is_digits))
 	{
-		// Print error
+        ft_putstr_fd("Error\n", 2);
 		return (NULL);
 	}
+    ft_foreach((void **)matrix, len, (void (*)(void *))ft_clean);
 	return (matrix);
 }

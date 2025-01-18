@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/16 17:39:09 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/17 18:10:08 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,5 +19,7 @@ typedef struct s_stack_node
 {
 	int	value;
 }				t_stack_node;
+
+char    **ft_parse(int argc, char **argv);
 
 #endif

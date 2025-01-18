@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/16 17:40:37 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/18 12:25:35 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,17 @@
 int	main(int argc, char **argv)
 {
 	char			**matrix;
-	t_stack_node	*a;
-	t_stack_node	*b;
+	/* t_stack_node	*a;
+	t_stack_node	*b; */
+    size_t          i;
 
 	if (argc < 2 || (argc == 2 && !argv[1][0]))
 	{
-		// Print Error
+        ft_putstr_fd("Error\n", 2);
 		return (0);
 	}
 	matrix = ft_parse(argc, argv);
-	stack_init(a, matrix);
+	/* stack_init(a, matrix);
 	if (!ft_is_sorted(a))
 	{
 		if (a->length == 2)
@@ -33,6 +34,15 @@ int	main(int argc, char **argv)
 		}
 	}
 	free(matrix);
-	ft_free_stack(a);
+	ft_free_stack(a); */
+    if (matrix)
+    {
+        i = 0;
+        while (matrix[i])
+        {
+            ft_printf("%s\n", matrix[i]);
+            i++;
+        }
+    }
 	return (0);
 }

@@ -6,16 +6,17 @@
 #    By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/16 16:50:54 by afaugero          #+#    #+#              #
-#    Updated: 2025/01/16 16:54:08 by afaugero         ###   ########.fr        #
+#    Updated: 2025/01/18 12:05:36 by afaugero         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = push_swap.a
+NAME = libpush_swap.a
 LIBFT= libft/libft.a
 CC = gcc
 INCLUDES = includes
 
 SRC = main \
+	  parse \
 
 SRCS = $(addsuffix .c, ${SRC})
 
@@ -45,4 +46,4 @@ fclean: clean
 
 re:	fclean all
 
-.PHONY: all bonus clean fclean re
+.PHONY: all clean fclean re
