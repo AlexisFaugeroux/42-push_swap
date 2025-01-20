@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/18 15:54:19 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/20 22:00:51 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 int	main(int argc, char **argv)
 {
-	char			**matrix;
-	/* t_stack_node	*a;
-	t_stack_node	*b; */
+	t_matrix		matrix;
+	/* t_list      	*stack_a; */
+	/* t_stack_node	*stack_b; */
     size_t          i;
 
 	if (argc < 2 || (argc == 2 && !argv[1][0]))
@@ -24,7 +24,8 @@ int	main(int argc, char **argv)
         ft_putstr_fd("Error\n", 2);
 		return (0);
 	}
-	matrix = ft_parse(argc, argv);
+	ft_parse(argc, argv, &matrix);
+    /* init_stack(stack_a, matrix); */
 	/* stack_init(a, matrix);
 	if (!ft_is_sorted(a))
 	{
@@ -35,15 +36,15 @@ int	main(int argc, char **argv)
 	}
 	free(matrix);
 	ft_free_stack(a); */
-    if (matrix)
+    if (matrix.data)
     {
         i = 0;
-        while (matrix[i])
+        while (matrix.data[i])
         {
-            ft_printf("%s\n", matrix[i]);
+            ft_printf("%s\n", matrix.data[i]);
             i++;
         }
-        free(matrix);
+        free(matrix.data);
     }
 	return (0);
 }

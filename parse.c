@@ -6,11 +6,10 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:28 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/18 17:08:44 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/20 22:01:29 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft/libft.h"
 #include "push_swap.h"
 
 bool	ft_is_digits(char *str)
@@ -30,7 +29,7 @@ bool	ft_is_digits(char *str)
 
 char	**ft_join_args(char **argv)
 {
-	char	**matrix;
+	char	**args;
 	char	*join;
 	char	*tmp;
 	int		i;
@@ -47,19 +46,19 @@ char	**ft_join_args(char **argv)
 		free(join);
 		i++;
 	}
-	matrix = ft_split(tmp, ' ');
+	args = ft_split(tmp, ' ');
 	free(tmp);
-	return (matrix);
+	return (args);
 }
 
-size_t  ft_matrix_len(char **matrix)
+size_t  ft_matrix_len(char **args)
 {
     size_t  len;
 
-    if (!matrix)
+    if (!args)
         return (0);
     len = 0;
-    while (matrix[len])
+    while (args[len])
         len++;
     return (len);
 }
@@ -75,12 +74,12 @@ void    ft_clean(char *str)
     str[len_src] = '\0';
 }
 
-bool    ft_check_duplicates(char **matrix, size_t length)
+bool    ft_check_duplicates(char **args, size_t length)
 {
     size_t i;
     size_t j;
 
-    if (!matrix || length == 0)
+    if (!args || length == 0)
         return (false);
     i = 0;
     while (i < length)
@@ -88,7 +87,7 @@ bool    ft_check_duplicates(char **matrix, size_t length)
         j = i + 1;
         while (j < length)
         {
-            if (ft_strcmp(matrix[i], matrix[j]) == 0)
+            if (ft_strcmp(args[i], args[j]) == 0)
                 return (true);
             j++;
         }
@@ -101,25 +100,27 @@ bool    ft_check_duplicates(char **matrix, size_t length)
 // If args list is in the form "45 3 98 ..." then split
 // and check for every element that the string contains only numbers
 // If argc is in the form 45 3 98 ... join args together then split and check
-char	**ft_parse(int argc, char **argv)
+void	ft_parse(int argc, char **argv, t_matrix *matrix)
 {
-	char	**matrix;
-    size_t  len;
+	char	**args;
 
 	if (argc == 2)
-		matrix = ft_split(argv[1], ' ');
+		args = ft_split(argv[1], ' ');
 	else
-		matrix = ft_join_args(argv);
-	if (!matrix)
-		return (NULL);
-    len = ft_matrix_len(matrix);
-	if (!ft_every((void **)matrix, len, (int (*)(void *))ft_is_digits)
-        || ft_check_duplicates(matrix, len))
+		args = ft_join_args(argv);
+	if (!args)
+		return ((void)0);
+    matrix->size = ft_matrix_len(args);
+	if (!ft_every((void **)args, matrix->size, (int (*)(void *))ft_is_digits)
+        || ft_check_duplicates(args, matrix->size))
 	{
         ft_putstr_fd("Error\n", 2);
-        ft_free_matrix(matrix, len);
-		return (NULL);
+        ft_free_matrix(args, matrix->size);
+		exit(EXIT_SUCCESS);
 	}
-    ft_foreach((void **)matrix, len, (void (*)(void *))ft_clean);
-	return (matrix);
+    if (ft_is_sort((void **)args, matrix->size,
+                   ((int (*)(void *, void *))ft_strcmp)))
+        exit(EXIT_SUCCESS);
+    ft_foreach((void **)args, matrix->size, (void (*)(void *))ft_clean);
+	matrix->data = args;
 }

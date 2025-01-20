@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/18 15:58:31 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/20 21:55:13 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,15 +15,21 @@
 
 # include "libft/libft.h"
 
-typedef struct s_stack_node
+typedef struct s_matrix
 {
-	int	value;
-}				t_stack_node;
+	char**	            data;
+	size_t	            size;
+}				t_matrix;
 
 // parse
-char    **ft_parse(int argc, char **argv);
+void    ft_parse(int argc, char **argv, t_matrix *matrix);
 
 // free
 void    ft_free_matrix(char **matrix, size_t size);
+
+// actions
+void    ra(t_list **stack, size_t size);
+
+// utils
 
 #endif
