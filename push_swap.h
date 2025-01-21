@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/21 16:42:11 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/21 17:42:20 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ typedef struct  s_stack
     int             position;
     bool            up_median;
     int             cost;
+    size_t          size;
+    struct s_stack  *target;
     struct s_stack  *next;
 }               t_stack;
 
@@ -39,7 +41,7 @@ void    parse(int argc, char **argv, t_matrix *matrix);
 void    free_matrix(t_matrix *matrix, size_t index);
 
 // actions
-void    ra(t_stack **stack, size_t size);
+void    ra(t_stack **stack);
 
 // errors
 void    matrix_error(t_matrix *matrix);
@@ -50,6 +52,7 @@ bool    is_stack_sorted(t_stack *stack);
 void	stack_add_back(t_stack **stack, t_stack *new_elem);
 void	stack_clear(t_stack **stack);
 t_stack	*stack_new(int value);
+t_stack *stack_find(t_stack *stack, unsigned int nb);
 t_stack	*stack_last(t_stack *stack);
 
 #endif

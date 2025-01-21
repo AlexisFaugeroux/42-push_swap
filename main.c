@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/21 16:42:31 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/21 17:12:05 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ void    init_stack(t_stack **stack_a, t_matrix *matrix)
         stack_add_back(stack_a, new_elem);
         i++;
     }
+    (*stack_a)->size = stack_size(*stack_a);
 }
 
 int	main(int argc, char **argv)
@@ -59,6 +60,7 @@ int	main(int argc, char **argv)
 		{
 			a->sa();
 		} */
+        ra(&stack_a);
         curr = stack_a;
         while (curr)
         {

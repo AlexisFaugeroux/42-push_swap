@@ -6,23 +6,20 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 23:11:40 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/18 23:27:43 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/21 18:19:04 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-void    ra(t_list **stack, size_t size)
+void    ra(t_stack **stack)
 {
-    t_list  *new_head;
-    t_list  *new_last;
+    t_stack *new_head;
 
-    if (!stack || *stack || ft_lstsize(*stack) < 1)
+    if (!stack || !*stack || (*stack)->size <= 1)
         return ;
-    new_head = ft_lstlast(*stack);
-    new_head->next = (*stack)->next;
-    new_last = *stack;
-    ft_lstat(*stack, size - 1)->next = new_last;
-    new_last->next = NULL;
+    new_head = (*stack)->next;
+    stack_find(*stack, (*stack)->size - 1)->next = *stack;
+    (*stack)->next = NULL;
     *stack = new_head;
 }
