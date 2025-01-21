@@ -6,13 +6,13 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/21 17:12:05 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/21 18:26:41 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void    init_stack(t_stack **stack_a, t_matrix *matrix)
+static void    init_stack(t_stack **stack_a, t_matrix *matrix)
 {
     size_t  i;
     long    nb;

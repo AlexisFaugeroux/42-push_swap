@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/21 17:42:20 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/21 18:26:34 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,6 @@ typedef struct  s_stack
     struct s_stack  *next;
 }               t_stack;
 
-void    init_stack(t_stack **stack_a, t_matrix *matrix);
-
 // parse
 void    parse(int argc, char **argv, t_matrix *matrix);
 
@@ -42,6 +40,8 @@ void    free_matrix(t_matrix *matrix, size_t index);
 
 // actions
 void    ra(t_stack **stack);
+void    rb(t_stack **stack);
+void    rr(t_stack **stack_a, t_stack **stack_b);
 
 // errors
 void    matrix_error(t_matrix *matrix);
