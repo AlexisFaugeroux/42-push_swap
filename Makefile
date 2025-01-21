@@ -6,7 +6,7 @@
 #    By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/16 16:50:54 by afaugero          #+#    #+#              #
-#    Updated: 2025/01/21 17:14:31 by afaugero         ###   ########.fr        #
+#    Updated: 2025/01/21 18:28:19 by afaugero         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,6 +20,7 @@ SRC = main \
 	  free \
 	  errors \
 	  actions/rotate \
+	  actions/swap \
 	  utils/is_stack_sorted \
 	  utils/stack_add_back \
 	  utils/stack_clear \
