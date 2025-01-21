@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 23:11:40 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/21 18:24:28 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/21 22:30:52 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void    rotate(t_stack **stack)
     if (!stack || !*stack || (*stack)->size <= 1)
         return ;
     new_head = (*stack)->next;
-    stack_find(*stack, (*stack)->size - 1)->next = *stack;
+    stack_find(*stack, (*stack)->size - 2)->next = *stack;
     (*stack)->next = NULL;
     *stack = new_head;
 }

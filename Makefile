@@ -6,7 +6,7 @@
 #    By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/16 16:50:54 by afaugero          #+#    #+#              #
-#    Updated: 2025/01/21 18:28:19 by afaugero         ###   ########.fr        #
+#    Updated: 2025/01/21 19:29:06 by afaugero         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,6 +19,8 @@ SRC = main \
 	  parse \
 	  free \
 	  errors \
+	  actions/push \
+	  actions/rev_rotate \
 	  actions/rotate \
 	  actions/swap \
 	  utils/is_stack_sorted \
