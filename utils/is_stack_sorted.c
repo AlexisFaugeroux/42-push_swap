@@ -1,31 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   is_stack_sorted.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 18:17:40 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/21 12:12:30 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/21 16:27:11 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-bool    is_stack_sorted(t_list *stack)
+bool    is_stack_sorted(t_stack *stack)
 {
-    t_list  *curr;
+    t_stack  *curr;
     int     direction;
 
-    if (!stack || ft_lstsize(stack) <= 2)
+    if (!stack || stack_size(stack) <= 2)
         return (true);
-    direction = stack->content - stack->next->content;
+    direction = stack->value - stack->next->value;
     curr = stack->next;
     while (curr->next)
     {
-        if (direction < 0 && curr->content - curr->next->content > 0)
+        if (direction < 0 && curr->value - curr->next->value > 0)
             return (false);
-        else if (direction > 0 && curr->content - curr->next->content < 0)
+        else if (direction > 0 && curr->value - curr->next->value < 0)
             return (false);
         curr = curr->next;
     }

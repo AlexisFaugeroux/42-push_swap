@@ -6,13 +6,13 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:28 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/21 10:51:03 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/21 13:49:28 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-bool	is_digits(char *str)
+static bool	is_digits(char *str)
 {
 	if (!str)
 		return (false);
@@ -27,7 +27,7 @@ bool	is_digits(char *str)
 	return (true);
 }
 
-size_t  matrix_len(char **args)
+static size_t  matrix_len(char **args)
 {
     size_t  len;
 
@@ -39,7 +39,7 @@ size_t  matrix_len(char **args)
     return (len);
 }
 
-void    clean(char *str)
+static void    clean(char *str)
 {
     size_t  len_src;
 
@@ -50,7 +50,7 @@ void    clean(char *str)
     str[len_src] = '\0';
 }
 
-char	**join_args(char **argv)
+static char	**join_args(char **argv)
 {
 	char	**args;
 	char	*join;
@@ -74,7 +74,7 @@ char	**join_args(char **argv)
 	return (args);
 }
 
-bool    check_dup(t_matrix *matrix)
+static bool    check_dup(t_matrix *matrix)
 {
     size_t i;
     size_t j;

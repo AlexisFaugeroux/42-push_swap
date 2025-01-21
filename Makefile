@@ -6,7 +6,7 @@
 #    By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/16 16:50:54 by afaugero          #+#    #+#              #
-#    Updated: 2025/01/21 12:19:08 by afaugero         ###   ########.fr        #
+#    Updated: 2025/01/21 16:40:52 by afaugero         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,7 +19,12 @@ SRC = main \
 	  parse \
 	  free \
 	  errors \
-	  utils \
+	  utils/is_stack_sorted \
+	  utils/stack_add_back \
+	  utils/stack_clear \
+	  utils/stack_last \
+	  utils/stack_new \
+	  utils/stack_size \
 
 SRCS = $(addsuffix .c, ${SRC})
 
