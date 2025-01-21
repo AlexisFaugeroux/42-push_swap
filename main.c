@@ -6,26 +6,55 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/20 22:00:51 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/21 11:31:31 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+void    init_stack(t_list **stack_a, t_matrix *matrix)
+{
+    size_t  i;
+    int     nb_int;
+    long    nb_long;
+    t_list  *new_elem;
+
+    if (!matrix)
+        return ((void)0);
+    i = 0;
+    while (i < matrix->size)
+    {
+        nb_long = ft_atol(matrix->data[i]);
+        if (nb_long > INT_MAX || nb_long < INT_MIN)
+            matrix_error(matrix);
+        nb_int = (int)nb_long;
+        new_elem = ft_lstnew((void *)(intptr_t)nb_int);
+        if (!new_elem)
+        {
+            free_matrix(matrix, i);
+            exit(EXIT_FAILURE);
+        }
+        ft_lstadd_back(stack_a, new_elem);
+        i++;
+    }
+}
+
 int	main(int argc, char **argv)
 {
 	t_matrix		matrix;
-	/* t_list      	*stack_a; */
+	t_list      	*stack_a;
+	t_list      	*curr;
 	/* t_stack_node	*stack_b; */
-    size_t          i;
 
 	if (argc < 2 || (argc == 2 && !argv[1][0]))
 	{
         ft_putstr_fd("Error\n", 2);
-		return (0);
+		exit(EXIT_SUCCESS);
 	}
-	ft_parse(argc, argv, &matrix);
-    /* init_stack(stack_a, matrix); */
+	parse(argc, argv, &matrix);
+    stack_a = NULL;
+    init_stack(&stack_a, &matrix);
+    free(matrix.data);
 	/* stack_init(a, matrix);
 	if (!ft_is_sorted(a))
 	{
@@ -36,15 +65,11 @@ int	main(int argc, char **argv)
 	}
 	free(matrix);
 	ft_free_stack(a); */
-    if (matrix.data)
+    curr = stack_a;
+    while (curr)
     {
-        i = 0;
-        while (matrix.data[i])
-        {
-            ft_printf("%s\n", matrix.data[i]);
-            i++;
-        }
-        free(matrix.data);
+        ft_printf("%d\n", curr->content);
+        curr = curr->next;
     }
-	return (0);
+	exit(0);
 }

@@ -6,15 +6,15 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:56:00 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/18 15:57:18 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/21 10:50:48 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void    ft_free_matrix(char **matrix, size_t size)
+void    free_matrix(t_matrix *matrix, size_t index)
 {
-    while (size--)
-        free(matrix[size]);
-    free(matrix);
+    while (index--)
+        free(matrix->data[index]);
+    free(matrix->data);
 }
