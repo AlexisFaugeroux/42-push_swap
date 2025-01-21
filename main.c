@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/21 11:31:31 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/21 13:47:00 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,21 +55,19 @@ int	main(int argc, char **argv)
     stack_a = NULL;
     init_stack(&stack_a, &matrix);
     free(matrix.data);
-	/* stack_init(a, matrix);
-	if (!ft_is_sorted(a))
+	if (!is_stack_sorted(stack_a))
 	{
-		if (a->length == 2)
+		/* if (stack_a->length == 2)
 		{
 			a->sa();
-		}
+		} */
+        curr = stack_a;
+        while (curr)
+        {
+            ft_printf("%d\n", curr->content);
+            curr = curr->next;
+        }
 	}
-	free(matrix);
-	ft_free_stack(a); */
-    curr = stack_a;
-    while (curr)
-    {
-        ft_printf("%d\n", curr->content);
-        curr = curr->next;
-    }
+    ft_lstclear(&stack_a, NULL);
 	exit(0);
 }

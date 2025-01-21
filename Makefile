@@ -6,7 +6,7 @@
 #    By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/16 16:50:54 by afaugero          #+#    #+#              #
-#    Updated: 2025/01/21 10:57:14 by afaugero         ###   ########.fr        #
+#    Updated: 2025/01/21 12:19:08 by afaugero         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,6 +19,7 @@ SRC = main \
 	  parse \
 	  free \
 	  errors \
+	  utils \
 
 SRCS = $(addsuffix .c, ${SRC})
 
