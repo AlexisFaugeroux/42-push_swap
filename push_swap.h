@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 17:16:54 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/23 18:01:00 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,9 @@ typedef struct s_stack
 {
 	int				value;
 	int				position;
-	bool			up_median;
 	int				cost;
+	bool			is_up_median;
+	bool			is_cheapest;
 	size_t			size;
 	struct s_stack	*target;
 	struct s_stack	*next;

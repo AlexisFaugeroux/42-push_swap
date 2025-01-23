@@ -6,11 +6,17 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 17:32:51 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/23 18:31:22 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+// add find_median to set_position
+// tiny_sort
+// find_target_node
+// set_cost / utils find_median
+// check if list is ordered but not in the right position, ex: 101 244 5 10 85
 
 static void	init_stack(t_stack **stack_a, t_matrix *matrix)
 {
@@ -69,14 +75,15 @@ int	main(int argc, char **argv)
 		{
 			a->sa();
 		} */
-		rra(&stack_a);
+		pa(&stack_a, &stack_b);
 		curr_a = stack_a;
 		ft_printf("----STACK_A----\n");
 		while (curr_a)
 		{
-			ft_printf("VALUE:    %d\n", curr_a->value);
-			ft_printf("SIZE:     %d\n", curr_a->size);
-			ft_printf("POSITION: %d\n", curr_a->position);
+			ft_printf("VALUE:     %d\n", curr_a->value);
+			ft_printf("POSITION:  %d\n", curr_a->position);
+			ft_printf("UP_MEDIAN: %d\n", curr_a->is_up_median);
+			ft_printf("SIZE:      %d\n", curr_a->size);
 			ft_printf("\n");
 			curr_a = curr_a->next;
 		}
@@ -84,9 +91,10 @@ int	main(int argc, char **argv)
 		ft_printf("----STACK_B----\n");
 		while (curr_b)
 		{
-			ft_printf("VALUE:    %d\n", curr_b->value);
-			ft_printf("SIZE:     %d\n", curr_b->size);
-			ft_printf("POSITION: %d\n", curr_b->position);
+			ft_printf("VALUE:     %d\n", curr_b->value);
+			ft_printf("POSITION:  %d\n", curr_b->position);
+			ft_printf("UP_MEDIAN: %d\n", curr_b->is_up_median);
+			ft_printf("SIZE:      %d\n", curr_b->size);
 			ft_printf("\n");
 			curr_b = curr_b->next;
 		}
