@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 18:01:00 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/23 18:36:06 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,9 @@ typedef struct s_stack
 
 // parse
 void	parse(int argc, char **argv, t_matrix *matrix);
+
+// algo
+void	sort_three(t_stack **stack);
 
 // free
 void	free_matrix(t_matrix *matrix, size_t index);

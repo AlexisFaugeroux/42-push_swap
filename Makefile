@@ -6,7 +6,7 @@
 #    By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/16 16:50:54 by afaugero          #+#    #+#              #
-#    Updated: 2025/01/23 17:06:10 by afaugero         ###   ########.fr        #
+#    Updated: 2025/01/23 19:14:42 by afaugero         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,6 +17,7 @@ INCLUDES = includes
 
 SRC = main \
 	  parse \
+	  algo \
 	  free \
 	  errors \
 	  actions/push \
