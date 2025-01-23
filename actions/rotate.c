@@ -6,39 +6,39 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 23:11:40 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/21 22:30:52 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:07:32 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void    rotate(t_stack **stack)
+static void	rotate(t_stack **stack)
 {
-    t_stack *new_head;
+	t_stack	*new_head;
 
-    if (!stack || !*stack || (*stack)->size <= 1)
-        return ;
-    new_head = (*stack)->next;
-    stack_find(*stack, (*stack)->size - 2)->next = *stack;
-    (*stack)->next = NULL;
-    *stack = new_head;
+	if (!stack || !*stack || (*stack)->size <= 1)
+		return ;
+	new_head = (*stack)->next;
+	stack_find(*stack, (*stack)->size - 2)->next = *stack;
+	(*stack)->next = NULL;
+	*stack = new_head;
 }
 
-void    ra(t_stack **stack)
+void	ra(t_stack **stack)
 {
-    rotate(stack);
-    ft_putstr_fd("ra\n", 1);
+	rotate(stack);
+	ft_putstr_fd("ra\n", 1);
 }
 
-void    rb(t_stack **stack)
+void	rb(t_stack **stack)
 {
-    rotate(stack);
-    ft_putstr_fd("rb\n", 1);
+	rotate(stack);
+	ft_putstr_fd("rb\n", 1);
 }
 
-void    rr(t_stack **stack_a, t_stack **stack_b)
+void	rr(t_stack **stack_a, t_stack **stack_b)
 {
-    rotate(stack_a);
-    rotate(stack_b);
-    ft_putstr_fd("rr\n", 1);
+	rotate(stack_a);
+	rotate(stack_b);
+	ft_putstr_fd("rr\n", 1);
 }

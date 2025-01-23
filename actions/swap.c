@@ -6,39 +6,39 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/21 18:28:28 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/21 18:45:18 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:08:55 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void    swap(t_stack **stack)
+static void	swap(t_stack **stack)
 {
-    t_stack *tmp;
+	t_stack	*tmp;
 
-    if (!stack || !*stack || (*stack)->size <= 1)
-        return ;
-    tmp = (*stack)->next;
-    (*stack)->next = tmp->next;
-    tmp->next = (*stack);
-    *stack = tmp;
+	if (!stack || !*stack || (*stack)->size <= 1)
+		return ;
+	tmp = (*stack)->next;
+	(*stack)->next = tmp->next;
+	tmp->next = (*stack);
+	*stack = tmp;
 }
 
-void    sa(t_stack **stack)
+void	sa(t_stack **stack)
 {
-    swap(stack);
-    ft_putstr_fd("sa\n", 1);
+	swap(stack);
+	ft_putstr_fd("sa\n", 1);
 }
 
-void    sb(t_stack **stack)
+void	sb(t_stack **stack)
 {
-    swap(stack);
-    ft_putstr_fd("sb\n", 1);
+	swap(stack);
+	ft_putstr_fd("sb\n", 1);
 }
 
-void    ss(t_stack **stack_a, t_stack **stack_b)
+void	ss(t_stack **stack_a, t_stack **stack_b)
 {
-    swap(stack_a);
-    swap(stack_b);
-    ft_putstr_fd("ss\n", 1);
+	swap(stack_a);
+	swap(stack_b);
+	ft_putstr_fd("ss\n", 1);
 }
