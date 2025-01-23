@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/21 18:46:47 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 17:12:43 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/23 17:20:21 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,8 @@ static void	push(t_stack **dest, t_stack **src)
 	*dest = top_src;
 	set_size(*dest);
 	set_size(*src);
+	set_position(*dest);
+	set_position(*src);
 }
 
 void	pa(t_stack **stack_a, t_stack **stack_b)

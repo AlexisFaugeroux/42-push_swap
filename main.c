@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 17:11:00 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/23 17:32:51 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ static void	init_stack(t_stack **stack_a, t_matrix *matrix)
 		i++;
 	}
 	set_size(*stack_a);
+	set_position(*stack_a);
 }
 
 int	main(int argc, char **argv)
@@ -68,23 +69,25 @@ int	main(int argc, char **argv)
 		{
 			a->sa();
 		} */
-		pa(&stack_a, &stack_b);
+		rra(&stack_a);
 		curr_a = stack_a;
 		ft_printf("----STACK_A----\n");
 		while (curr_a)
 		{
-			ft_printf("VALUE: %d\n", curr_a->value);
-			ft_printf("SIZE: %d\n", curr_a->size);
-			ft_printf("--\n");
+			ft_printf("VALUE:    %d\n", curr_a->value);
+			ft_printf("SIZE:     %d\n", curr_a->size);
+			ft_printf("POSITION: %d\n", curr_a->position);
+			ft_printf("\n");
 			curr_a = curr_a->next;
 		}
 		curr_b = stack_b;
 		ft_printf("----STACK_B----\n");
 		while (curr_b)
 		{
-			ft_printf("VALUE: %d\n", curr_b->value);
-			ft_printf("SIZE: %d\n", curr_b->size);
-			ft_printf("--\n");
+			ft_printf("VALUE:    %d\n", curr_b->value);
+			ft_printf("SIZE:     %d\n", curr_b->size);
+			ft_printf("POSITION: %d\n", curr_b->position);
+			ft_printf("\n");
 			curr_b = curr_b->next;
 		}
 	}
