@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 16:18:34 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/23 16:37:51 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int	main(int argc, char **argv)
 	parse(argc, argv, &matrix);
 	stack_a = NULL;
 	init_stack(&stack_a, &matrix);
-	free(matrix.data);
+	free_matrix(&matrix, matrix.size);
 	stack_b = malloc(sizeof(t_stack));
 	stack_b->value = 3;
 	stack_b->size = 2;
@@ -84,5 +84,6 @@ int	main(int argc, char **argv)
 		}
 	}
 	stack_clear(&stack_a);
+	stack_clear(&stack_b);
 	exit(0);
 }
