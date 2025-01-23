@@ -6,7 +6,7 @@
 #    By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/16 16:50:54 by afaugero          #+#    #+#              #
-#    Updated: 2025/01/21 19:29:06 by afaugero         ###   ########.fr        #
+#    Updated: 2025/01/23 17:06:10 by afaugero         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,13 +23,14 @@ SRC = main \
 	  actions/rev_rotate \
 	  actions/rotate \
 	  actions/swap \
-	  utils/is_stack_sorted \
-	  utils/stack_add_back \
-	  utils/stack_clear \
-	  utils/stack_last \
-	  utils/stack_new \
-	  utils/stack_find \
-	  utils/stack_size \
+	  utils/set_params \
+	  utils/stack/is_stack_sorted \
+	  utils/stack/stack_add_back \
+	  utils/stack/stack_clear \
+	  utils/stack/stack_last \
+	  utils/stack/stack_new \
+	  utils/stack/stack_find \
+	  utils/stack/stack_size \
 
 SRCS = $(addsuffix .c, ${SRC})
 

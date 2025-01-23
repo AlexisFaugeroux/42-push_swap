@@ -6,11 +6,11 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/21 16:24:46 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/21 16:25:05 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/23 17:07:16 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../../push_swap.h"
 
 int	stack_size(t_stack *stack)
 {

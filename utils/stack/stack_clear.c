@@ -1,32 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_find.c                                       :+:      :+:    :+:   */
+/*   stack_clear.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/21 17:04:41 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 15:04:11 by afaugero         ###   ########.fr       */
+/*   Created: 2025/01/21 16:26:06 by afaugero          #+#    #+#             */
+/*   Updated: 2025/01/23 17:07:19 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../../push_swap.h"
 
-t_stack	*stack_find(t_stack *stack, unsigned int nb)
+void	stack_clear(t_stack **stack)
 {
-	unsigned int	i;
-	t_stack			*curr;
+	t_stack	*curr;
+	t_stack	*next;
 
-	if (!stack)
-		return (NULL);
-	curr = stack;
-	i = 0;
-	while (i < nb)
+	if (stack)
 	{
-		curr = curr->next;
-		if (!(curr->next))
-			return (NULL);
-		i++;
+		curr = *stack;
+		while (curr)
+		{
+			next = curr->next;
+			free(curr);
+			curr = next;
+		}
+		*stack = NULL;
 	}
-	return (curr);
 }

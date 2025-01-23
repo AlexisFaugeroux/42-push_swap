@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 15:13:57 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/23 17:02:11 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,5 +62,6 @@ void	stack_clear(t_stack **stack);
 t_stack	*stack_new(int value);
 t_stack	*stack_find(t_stack *stack, unsigned int nb);
 t_stack	*stack_last(t_stack *stack);
+void	set_size(t_stack *stack);
 
 #endif
