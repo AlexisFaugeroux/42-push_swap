@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/24 11:42:39 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/24 15:38:59 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	sa(t_stack **stack);
 void	sb(t_stack **stack);
 void	ss(t_stack **stack_a, t_stack **stack_b);
 void	pa(t_stack **stack_a, t_stack **stack_b);
-void	pb(t_stack **stack_b, t_stack **stack_a);
+void	pb(t_stack **stack_a, t_stack **stack_b);
 void	ra(t_stack **stack);
 void	rb(t_stack **stack);
 void	rr(t_stack **stack_a, t_stack **stack_b);
@@ -68,5 +68,7 @@ t_stack	*stack_find(t_stack *stack, unsigned int nb);
 t_stack	*stack_last(t_stack *stack);
 void	set_size(t_stack *stack);
 void	set_position(t_stack *stack);
+t_stack	*find_target(t_stack *stack_a, t_stack *stack_b);
+void	set_target(t_stack *stack_a, t_stack *stack_b);
 
 #endif

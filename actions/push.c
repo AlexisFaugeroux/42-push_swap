@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/21 18:46:47 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 17:20:21 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/24 15:39:04 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,11 +44,13 @@ static void	push(t_stack **dest, t_stack **src)
 void	pa(t_stack **stack_a, t_stack **stack_b)
 {
 	push(stack_a, stack_b);
+	set_target(*stack_a, *stack_b);
 	ft_putstr_fd("pa\n", 1);
 }
 
-void	pb(t_stack **stack_b, t_stack **stack_a)
+void	pb(t_stack **stack_a, t_stack **stack_b)
 {
 	push(stack_b, stack_a);
+	set_target(*stack_a, *stack_b);
 	ft_putstr_fd("pb\n", 1);
 }
