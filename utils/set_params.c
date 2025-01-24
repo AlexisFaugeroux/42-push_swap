@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 16:49:50 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/24 15:51:16 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/24 17:22:18 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,5 +65,26 @@ void	set_target(t_stack *stack_a, t_stack *stack_b)
 	{
 		node_b->target = find_target(head_a, node_b);
 		node_b = node_b->next;
+	}
+}
+
+void	set_cost(t_stack *stack)
+{
+	unsigned int	cost;
+
+	if (!stack)
+		return ;
+	while(stack)
+	{
+		cost = 0;
+		if (stack->position != 0)
+		{
+			if (stack->is_up_median)
+				cost = (stack->size / 2) - ((stack->size / 2) - stack->position);
+			else
+			 	cost = stack->size - stack->position;
+		}
+		stack->cost = cost;
+		stack = stack->next;
 	}
 }

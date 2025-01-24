@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/21 19:24:19 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/24 11:28:18 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/24 17:10:49 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ void	rra(t_stack **stack)
 {
 	rev_rotate(stack);
 	set_position(*stack);
+	set_cost(*stack);
 	ft_putstr_fd("rra\n", 1);
 }
 
@@ -35,6 +36,7 @@ void	rrb(t_stack **stack)
 {
 	rev_rotate(stack);
 	set_position(*stack);
+	set_cost(*stack);
 	ft_putstr_fd("rrb\n", 1);
 }
 
@@ -44,5 +46,7 @@ void	rrr(t_stack **stack_a, t_stack **stack_b)
 	rev_rotate(stack_b);
 	set_position(*stack_a);
 	set_position(*stack_b);
+	set_cost(*stack_a);
+	set_cost(*stack_b);
 	ft_putstr_fd("rrr\n", 1);
 }

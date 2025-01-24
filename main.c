@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/24 15:54:54 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/24 17:26:07 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ static void	init_stack(t_stack **stack_a, t_matrix *matrix)
 	set_size(*stack_a);
 	set_position(*stack_a);
 	set_target(*stack_a, NULL);
+	set_cost(*stack_a);
 }
 
 int	main(int argc, char **argv)
@@ -74,12 +75,17 @@ int	main(int argc, char **argv)
 			a->sa();
 		} */
 		pb(&stack_a, &stack_b);
+		pb(&stack_a, &stack_b);
+		sa(&stack_a);
+		rb(&stack_b);
+		rra(&stack_a);
 		curr_a = stack_a;
 		ft_printf("----STACK_A----\n");
 		while (curr_a)
 		{
 			ft_printf("VALUE:     %d\n", curr_a->value);
 			ft_printf("POSITION:  %d\n", curr_a->position);
+			ft_printf("COST:      %d\n", curr_a->cost);
 			ft_printf("UP_MEDIAN: %d\n", curr_a->is_up_median);
 			ft_printf("SIZE:      %d\n", curr_a->size);
 			ft_printf("TARGET:    %p\n", curr_a->target);
@@ -92,6 +98,7 @@ int	main(int argc, char **argv)
 		{
 			ft_printf("VALUE:     %d\n", curr_b->value);
 			ft_printf("POSITION:  %d\n", curr_b->position);
+			ft_printf("COST:      %d\n", curr_b->cost);
 			ft_printf("UP_MEDIAN: %d\n", curr_b->is_up_median);
 			ft_printf("SIZE:      %d\n", curr_b->size);
 			ft_printf("TARGET:    %d\n", curr_b->target->value);
