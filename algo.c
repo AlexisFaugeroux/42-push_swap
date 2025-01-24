@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 18:36:13 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/24 11:45:14 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/24 19:57:53 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,3 +44,8 @@ void	sort_three(t_stack	**stack)
 	if (curr->value > curr->next->value)
 		sa(stack);
 }
+
+/* void	algo(t_stack *stack_a)
+{
+
+} */

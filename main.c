@@ -6,13 +6,12 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/24 17:26:07 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/24 19:56:47 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-// set_cost / utils find_median
 // check if list is ordered but not in the right position, ex: 101 244 5 10 85
 
 static void	init_stack(t_stack **stack_a, t_matrix *matrix)
@@ -59,15 +58,16 @@ int	main(int argc, char **argv)
 	}
 	parse(argc, argv, &matrix);
 	stack_a = NULL;
+	stack_b = NULL;
 	init_stack(&stack_a, &matrix);
 	free_matrix(&matrix, matrix.size);
-	stack_b = malloc(sizeof(t_stack));
+	/* stack_b = malloc(sizeof(t_stack));
 	stack_b->value = 3;
 	stack_b->size = 2;
 	stack_b->next = malloc(sizeof(t_stack));
 	stack_b->next->value = 17;
 	stack_b->next->size = 2;
-	stack_b->next->next = NULL;
+	stack_b->next->next = NULL; */
 	if (!is_stack_sorted(stack_a))
 	{
 		/* if (stack_a->length == 2)
