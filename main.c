@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 18:31:22 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/24 11:26:29 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,8 @@ int	main(int argc, char **argv)
 		{
 			a->sa();
 		} */
-		pa(&stack_a, &stack_b);
+		rra(&stack_a);
+		rra(&stack_a);
 		curr_a = stack_a;
 		ft_printf("----STACK_A----\n");
 		while (curr_a)

@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 18:36:13 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 19:13:28 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/24 10:56:55 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,9 +36,9 @@ void	sort_three(t_stack	**stack)
 	while (curr->position != (*stack)->position - 1)
 	{
 		if (curr->is_up_median)
-			rra(stack);
-		else
 			ra(stack);
+		else
+			rra(stack);
 	}
 	curr = *stack;
 	if (curr->value > curr->next->value)
