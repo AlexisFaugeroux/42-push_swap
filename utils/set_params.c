@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 16:49:50 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 18:15:18 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/24 11:44:07 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ void	set_size(t_stack *stack)
 
 void	set_position(t_stack *stack)
 {
-	int	i;
-	int	median;
+	unsigned int	i;
+	unsigned int	median;
 
 	if (!stack)
 		return ;

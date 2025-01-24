@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 18:36:06 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/24 11:42:39 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@ typedef struct s_matrix
 typedef struct s_stack
 {
 	int				value;
-	int				position;
-	int				cost;
+	unsigned int	position;
+	unsigned int	cost;
 	bool			is_up_median;
 	bool			is_cheapest;
 	size_t			size;

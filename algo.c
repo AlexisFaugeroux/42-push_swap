@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 18:36:13 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/24 10:56:55 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/24 11:45:14 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	sort_three(t_stack	**stack)
 	if (!stack || !*stack)
 		return ;
 	curr = find_biggest(*stack);
-	while (curr->position != (*stack)->position - 1)
+	while (curr->position != (*stack)->size - 1)
 	{
 		if (curr->is_up_median)
 			ra(stack);
