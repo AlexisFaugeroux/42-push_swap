@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/24 21:04:52 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/25 18:31:48 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,5 +73,6 @@ t_stack			*find_target(t_stack *stack_a, t_stack *stack_b);
 t_stack			*find_cheapest(t_stack *stack);
 void			set_target(t_stack *stack_a, t_stack *stack_b);
 void			set_cost(t_stack *stack_a);
+void			update_params(t_stack *stack_a, t_stack	*stack_b);
 
 #endif

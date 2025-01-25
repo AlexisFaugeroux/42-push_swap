@@ -6,7 +6,7 @@
 #    By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/16 16:50:54 by afaugero          #+#    #+#              #
-#    Updated: 2025/01/24 21:05:14 by afaugero         ###   ########.fr        #
+#    Updated: 2025/01/25 18:44:16 by afaugero         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,6 +27,7 @@ SRC = main \
 	  utils/set_params \
 	  utils/find_cheapest \
 	  utils/find_target \
+	  utils/update_params \
 	  utils/stack/is_stack_sorted \
 	  utils/stack/stack_add_back \
 	  utils/stack/stack_clear \

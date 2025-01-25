@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/24 20:37:47 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/25 18:53:48 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,10 +37,8 @@ static void	init_stack(t_stack **stack_a, t_matrix *matrix)
 		stack_add_back(stack_a, new_elem);
 		i++;
 	}
-	set_size(*stack_a);
-	set_position(*stack_a);
-	set_target(*stack_a, NULL);
-	set_cost(*stack_a);
+	update_params(*stack_a, NULL);
+	free_matrix(matrix, matrix->size);
 }
 
 int	main(int argc, char **argv)
@@ -57,7 +55,6 @@ int	main(int argc, char **argv)
 	stack_a = NULL;
 	stack_b = NULL;
 	init_stack(&stack_a, &matrix);
-	free_matrix(&matrix, matrix.size);
 	/* stack_b = malloc(sizeof(t_stack));
 	stack_b->value = 3;
 	stack_b->size = 2;
@@ -68,6 +65,15 @@ int	main(int argc, char **argv)
 	if (!is_stack_sorted(stack_a))
 	{
 		algo(&stack_a, &stack_b);
+		pa(&stack_a, &stack_b);
+		pb(&stack_a, &stack_b);
+		pa(&stack_a, &stack_b);
+		sa(&stack_a);
+		sb(&stack_b);
+		ra(&stack_a);
+		rb(&stack_b);
+		rra(&stack_a);
+		rrb(&stack_b);
 		curr_a = stack_a;
 		ft_printf("----STACK_A----\n");
 		while (curr_a)
