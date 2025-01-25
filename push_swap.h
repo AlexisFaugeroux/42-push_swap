@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/24 17:07:01 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/24 21:04:52 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ void			parse(int argc, char **argv, t_matrix *matrix);
 
 // algo
 void			sort_three(t_stack **stack);
+void			algo(t_stack **stack_a, t_stack **stack_b);
 
 // free
 void			free_matrix(t_matrix *matrix, size_t index);
@@ -69,6 +70,7 @@ t_stack			*stack_last(t_stack *stack);
 void			set_size(t_stack *stack);
 void			set_position(t_stack *stack);
 t_stack			*find_target(t_stack *stack_a, t_stack *stack_b);
+t_stack			*find_cheapest(t_stack *stack);
 void			set_target(t_stack *stack_a, t_stack *stack_b);
 void			set_cost(t_stack *stack_a);
 

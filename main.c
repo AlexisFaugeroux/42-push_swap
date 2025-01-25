@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/24 19:56:47 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/24 20:37:47 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,11 +51,8 @@ int	main(int argc, char **argv)
 	t_stack			*curr_a;
 	t_stack			*curr_b;
 
-	if (argc < 2 || (argc == 2 && !argv[1][0]))
-	{
-		ft_putstr_fd("Error\n", 2);
+	if (argc < 2)
 		exit(EXIT_SUCCESS);
-	}
 	parse(argc, argv, &matrix);
 	stack_a = NULL;
 	stack_b = NULL;
@@ -70,15 +67,7 @@ int	main(int argc, char **argv)
 	stack_b->next->next = NULL; */
 	if (!is_stack_sorted(stack_a))
 	{
-		/* if (stack_a->length == 2)
-		{
-			a->sa();
-		} */
-		pb(&stack_a, &stack_b);
-		pb(&stack_a, &stack_b);
-		sa(&stack_a);
-		rb(&stack_b);
-		rra(&stack_a);
+		algo(&stack_a, &stack_b);
 		curr_a = stack_a;
 		ft_printf("----STACK_A----\n");
 		while (curr_a)
@@ -107,6 +96,7 @@ int	main(int argc, char **argv)
 		}
 	}
 	stack_clear(&stack_a);
+	// A RETIRER ?
 	stack_clear(&stack_b);
 	exit(0);
 }
