@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/25 18:31:48 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/26 18:48:56 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,16 +61,19 @@ void			matrix_error(t_matrix *matrix);
 
 // utils
 int				stack_size(t_stack *stack);
-bool			is_stack_sorted(t_stack *stack);
+bool			stack_is_sorted(t_stack *stack);
 void			stack_add_back(t_stack **stack, t_stack *new_elem);
 void			stack_clear(t_stack **stack);
 t_stack			*stack_new(int value);
-t_stack			*stack_find(t_stack *stack, unsigned int nb);
+t_stack			*stack_at(t_stack *stack, unsigned int nb);
+t_stack			*stack_find(t_stack *stack, unsigned int search,
+					  bool (*cmp)(int, int));
 t_stack			*stack_last(t_stack *stack);
 void			set_size(t_stack *stack);
 void			set_position(t_stack *stack);
 t_stack			*find_target(t_stack *stack_a, t_stack *stack_b);
 t_stack			*find_cheapest(t_stack *stack);
+t_stack			*find_lowest(t_stack *stack);
 void			set_target(t_stack *stack_a, t_stack *stack_b);
 void			set_cost(t_stack *stack_a);
 void			update_params(t_stack *stack_a, t_stack	*stack_b);

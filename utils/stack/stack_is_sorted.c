@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   is_stack_sorted.c                                  :+:      :+:    :+:   */
+/*   stack_is_sorted.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 18:17:40 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 17:07:19 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/26 18:57:10 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-bool	is_stack_sorted(t_stack *stack)
+bool	stack_is_sorted(t_stack *stack)
 {
 	t_stack	*curr;
 	int		direction;

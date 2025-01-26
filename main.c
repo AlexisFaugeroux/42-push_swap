@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/25 18:53:48 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/26 18:53:17 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,10 +62,10 @@ int	main(int argc, char **argv)
 	stack_b->next->value = 17;
 	stack_b->next->size = 2;
 	stack_b->next->next = NULL; */
-	if (!is_stack_sorted(stack_a))
+	if (!stack_is_sorted(stack_a))
 	{
 		algo(&stack_a, &stack_b);
-		pa(&stack_a, &stack_b);
+		/* pa(&stack_a, &stack_b);
 		pb(&stack_a, &stack_b);
 		pa(&stack_a, &stack_b);
 		sa(&stack_a);
@@ -73,7 +73,7 @@ int	main(int argc, char **argv)
 		ra(&stack_a);
 		rb(&stack_b);
 		rra(&stack_a);
-		rrb(&stack_b);
+		rrb(&stack_b); */
 		curr_a = stack_a;
 		ft_printf("----STACK_A----\n");
 		while (curr_a)

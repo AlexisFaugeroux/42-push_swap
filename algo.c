@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 18:36:13 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/24 21:16:23 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/26 19:24:01 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,8 @@ void	sort_three(t_stack	**stack)
 
 void	algo(t_stack **stack_a, t_stack **stack_b)
 {
-	/* t_stack	*cheapest; */
+	t_stack	*cheapest;
+	t_stack	*lowest;
 
 	if (!stack_a || !*stack_a)
 		return ;
@@ -57,13 +58,67 @@ void	algo(t_stack **stack_a, t_stack **stack_b)
 	{
 		while ((*stack_a)->size > 3)
 			pb(stack_a, stack_b);
-		/* while (*stack_b)
+		while (*stack_b)
 		{
 			cheapest = find_cheapest(*stack_b);
+			ft_printf("CHEAPEST: %d\n", cheapest->value);
 			// si les deux au-dessus de la médiane -> rr
+			if (cheapest->is_up_median && cheapest->target->is_up_median)
+			{
+				while (cheapest->position != 0 && cheapest->target->position != 0)
+					rr(stack_a, stack_b);
+				while (cheapest->target->position != 0)
+					ra(stack_a);
+				while (cheapest->position != 0)
+					rb(stack_b);
+			}
 			// si les deux en-dessous -> rrr
+			else if (!cheapest->is_up_median && cheapest->target->is_up_median)
+			{
+				while (cheapest->position != 0 && cheapest->target->position != 0)
+					rrr(stack_a, stack_b);
+				while (cheapest->target->position != 0)
+					rra(stack_a);
+				while (cheapest->position != 0)
+					rrb(stack_b);
+			}
 			// sinon mettre chacun en haut
+			else
+			{
+				if (cheapest->target->is_up_median)
+				{
+					while (cheapest->target->position != 0)
+						ra(stack_a);
+				}
+				else
+				{
+					while (cheapest->target->position != 0)
+						rra(stack_a);
+				}
+				if (cheapest->is_up_median)
+				{
+					while (cheapest->position != 0)
+						rb(stack_b);
+				}
+				else
+				{
+					while (cheapest->position != 0)
+						rrb(stack_b);
+				}
+			}
 			// puis push
-		} */
+			pa(stack_a, stack_b);
+		}
+		lowest = find_lowest(*stack_a);
+		if (lowest->is_up_median)
+		{
+			while(lowest->position != 0)
+				ra(stack_a);
+		}
+		else
+		{
+			while (lowest->position != 0)
+				rra(stack_a);
+		}
 	};
 }
