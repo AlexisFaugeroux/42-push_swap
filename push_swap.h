@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/26 22:13:02 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/27 18:29:26 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,7 @@ t_stack			*stack_at(t_stack *stack, unsigned int nb);
 t_stack			*stack_find(t_stack *stack, unsigned int search,
 					  bool (*cmp)(int, int));
 t_stack			*stack_last(t_stack *stack);
+void			stack_sort(t_stack **stack, int (*cmp)(int, int));
 void			set_size(t_stack *stack);
 void			set_position(t_stack *stack);
 void			set_is_max_val(t_stack *stack);

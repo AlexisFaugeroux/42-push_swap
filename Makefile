@@ -6,7 +6,7 @@
 #    By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/16 16:50:54 by afaugero          #+#    #+#              #
-#    Updated: 2025/01/27 01:49:56 by afaugero         ###   ########.fr        #
+#    Updated: 2025/01/27 18:48:03 by afaugero         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,6 +18,7 @@ INCLUDES = includes
 SRC = main \
 	  parse \
 	  algo \
+	  sort_three \
 	  free \
 	  errors \
 	  actions/push \
@@ -38,6 +39,7 @@ SRC = main \
 	  utils/stack/stack_at \
 	  utils/stack/stack_find \
 	  utils/stack/stack_size \
+	  utils/stack/stack_sort \
 
 SRCS = $(addsuffix .c, ${SRC})
 

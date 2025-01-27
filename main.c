@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/27 15:13:47 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/27 22:02:17 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static void	init_stack(t_stack **stack_a, t_matrix *matrix)
 {
 	size_t	i;
 	long	nb;
-	t_stack	*new_elem;
+	t_stack	*new_node;
 
 	if (!matrix)
 		return ((void)0);
@@ -28,13 +28,13 @@ static void	init_stack(t_stack **stack_a, t_matrix *matrix)
 		nb = ft_atol(matrix->data[i]);
 		if (nb > INT_MAX || nb < INT_MIN)
 			matrix_error(matrix);
-		new_elem = stack_new((int)nb);
-		if (!new_elem)
+		new_node = stack_new((int)nb);
+		if (!new_node)
 		{
 			free_matrix(matrix, i);
 			exit(EXIT_FAILURE);
 		}
-		stack_add_back(stack_a, new_elem);
+		stack_add_back(stack_a, new_node);
 		i++;
 	}
 	update_params(*stack_a, NULL);
@@ -47,63 +47,20 @@ int	main(int argc, char **argv)
 	t_matrix		matrix;
 	t_stack			*stack_a;
 	t_stack			*stack_b;
-	/* t_stack			*curr_a;
-	t_stack			*curr_b; */
 
-	/* if (argc < 2)
-		exit(EXIT_SUCCESS); */
+	if (argc < 2)
+		exit(EXIT_SUCCESS);
 	parse(argc, argv, &matrix);
 	stack_a = NULL;
 	stack_b = NULL;
 	init_stack(&stack_a, &matrix);
-	/* stack_b = malloc(sizeof(t_stack));
-	stack_b->value = 3;
-	stack_b->size = 2;
-	stack_b->next = malloc(sizeof(t_stack));
-	stack_b->next->value = 17;
-	stack_b->next->size = 2;
-	stack_b->next->next = NULL; */
 	if (!stack_is_sorted(stack_a))
 	{
-		algo(&stack_a, &stack_b);
-		/* pa(&stack_a, &stack_b);
-		pb(&stack_a, &stack_b);
-		pa(&stack_a, &stack_b);
-		sa(&stack_a);
-		sb(&stack_b);
-		ra(&stack_a);
-		rb(&stack_b);
-		rra(&stack_a);
-		rrb(&stack_b); */
-		/* curr_a = stack_a;
-		ft_printf("----STACK_A----\n");
-		while (curr_a)
-		{
-			ft_printf("VALUE:     %d\n", curr_a->value);
-			ft_printf("POSITION:  %d\n", curr_a->position);
-			ft_printf("COST:      %d\n", curr_a->cost);
-			ft_printf("UP_MEDIAN: %d\n", curr_a->is_up_median);
-			ft_printf("SIZE:      %d\n", curr_a->size);
-			ft_printf("TARGET:    %p\n", curr_a->target);
-			ft_printf("\n");
-			curr_a = curr_a->next;
-		}
-		curr_b = stack_b;
-		ft_printf("----STACK_B----\n");
-		while (curr_b)
-		{
-			ft_printf("VALUE:     %d\n", curr_b->value);
-			ft_printf("POSITION:  %d\n", curr_b->position);
-			ft_printf("COST:      %d\n", curr_b->cost);
-			ft_printf("UP_MEDIAN: %d\n", curr_b->is_up_median);
-			ft_printf("SIZE:      %d\n", curr_b->size);
-			ft_printf("TARGET:    %d\n", curr_b->target->value);
-			ft_printf("\n");
-			curr_b = curr_b->next;
-		} */
+		if (stack_a->size == 3)
+			sort_three(&stack_a);
+		else
+			algo(&stack_a, &stack_b);
 	}
 	stack_clear(&stack_a);
-	// A RETIRER ?
-	stack_clear(&stack_b);
 	exit(0);
 }
