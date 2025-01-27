@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 18:36:13 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/27 01:48:43 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/27 15:40:07 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,8 +62,6 @@ void	algo(t_stack **stack_a, t_stack **stack_b)
 		while (*stack_b)
 		{
 			cheapest = find_cheapest(*stack_b);
-			ft_printf("CHEAPEST: %d\n", cheapest->value);
-			ft_printf("TARGET: %d\n", cheapest->target->value);
 			// si les deux au-dessus de la médiane -> rr
 			if (cheapest->is_up_median && cheapest->target->is_up_median)
 			{
@@ -108,12 +106,9 @@ void	algo(t_stack **stack_a, t_stack **stack_b)
 						rrb(stack_b);
 				}
 			}
-			// puis push
 			pa(stack_a, stack_b);
-			// IF MAX VALUE
-			// sa(stack_a);
 			if (cheapest->is_max_val)
-				sa(stack_a);
+				ra(stack_a);
 		}
 		lowest = find_lowest(*stack_a);
 		if (lowest->is_up_median)

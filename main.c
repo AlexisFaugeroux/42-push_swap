@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/26 22:13:23 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/27 15:13:47 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,11 +47,11 @@ int	main(int argc, char **argv)
 	t_matrix		matrix;
 	t_stack			*stack_a;
 	t_stack			*stack_b;
-	t_stack			*curr_a;
-	t_stack			*curr_b;
+	/* t_stack			*curr_a;
+	t_stack			*curr_b; */
 
-	if (argc < 2)
-		exit(EXIT_SUCCESS);
+	/* if (argc < 2)
+		exit(EXIT_SUCCESS); */
 	parse(argc, argv, &matrix);
 	stack_a = NULL;
 	stack_b = NULL;
@@ -75,7 +75,7 @@ int	main(int argc, char **argv)
 		rb(&stack_b);
 		rra(&stack_a);
 		rrb(&stack_b); */
-		curr_a = stack_a;
+		/* curr_a = stack_a;
 		ft_printf("----STACK_A----\n");
 		while (curr_a)
 		{
@@ -100,7 +100,7 @@ int	main(int argc, char **argv)
 			ft_printf("TARGET:    %d\n", curr_b->target->value);
 			ft_printf("\n");
 			curr_b = curr_b->next;
-		}
+		} */
 	}
 	stack_clear(&stack_a);
 	// A RETIRER ?
