@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/26 18:53:17 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/26 22:13:23 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ static void	init_stack(t_stack **stack_a, t_matrix *matrix)
 		i++;
 	}
 	update_params(*stack_a, NULL);
+	set_is_max_val(*stack_a);
 	free_matrix(matrix, matrix->size);
 }
 

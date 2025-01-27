@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/26 18:48:56 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/26 22:13:02 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ typedef struct s_stack
 	unsigned int	position;
 	unsigned int	cost;
 	bool			is_up_median;
-	bool			is_cheapest;
+	bool			is_max_val;
 	size_t			size;
 	struct s_stack	*target;
 	struct s_stack	*next;
@@ -71,9 +71,11 @@ t_stack			*stack_find(t_stack *stack, unsigned int search,
 t_stack			*stack_last(t_stack *stack);
 void			set_size(t_stack *stack);
 void			set_position(t_stack *stack);
+void			set_is_max_val(t_stack *stack);
 t_stack			*find_target(t_stack *stack_a, t_stack *stack_b);
 t_stack			*find_cheapest(t_stack *stack);
 t_stack			*find_lowest(t_stack *stack);
+int				find_max_val(t_stack *stack);
 void			set_target(t_stack *stack_a, t_stack *stack_b);
 void			set_cost(t_stack *stack_a);
 void			update_params(t_stack *stack_a, t_stack	*stack_b);
