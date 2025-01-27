@@ -6,11 +6,11 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 17:36:40 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/27 17:37:09 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/27 23:02:17 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 static t_stack	*find_biggest(t_stack *stack)
 {

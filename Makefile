@@ -6,7 +6,7 @@
 #    By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/16 16:50:54 by afaugero          #+#    #+#              #
-#    Updated: 2025/01/27 18:48:03 by afaugero         ###   ########.fr        #
+#    Updated: 2025/01/27 23:03:05 by afaugero         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,19 +16,21 @@ CC = gcc
 INCLUDES = includes
 
 SRC = main \
-	  parse \
-	  algo \
-	  sort_three \
-	  free \
-	  errors \
 	  actions/push \
 	  actions/rev_rotate \
 	  actions/rotate \
 	  actions/swap \
+	  algos/helpers \
+	  algos/push_swap \
+	  algos/sort_three \
+	  parse \
+	  free \
+	  errors \
 	  utils/set_params \
 	  utils/find_cheapest \
 	  utils/find_target \
 	  utils/find_lowest \
+	  utils/find_median \
 	  utils/find_max_val \
 	  utils/update_params \
 	  utils/stack/stack_is_sorted \

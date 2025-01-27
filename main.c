@@ -6,13 +6,11 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/27 22:02:17 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/27 22:50:30 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-// check if list is ordered but not in the right position, ex: 101 244 5 10 85
 
 static void	init_stack(t_stack **stack_a, t_matrix *matrix)
 {
@@ -59,7 +57,7 @@ int	main(int argc, char **argv)
 		if (stack_a->size == 3)
 			sort_three(&stack_a);
 		else
-			algo(&stack_a, &stack_b);
+			push_swap(&stack_a, &stack_b);
 	}
 	stack_clear(&stack_a);
 	exit(0);
