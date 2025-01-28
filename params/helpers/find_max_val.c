@@ -1,20 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   free.c                                             :+:      :+:    :+:   */
+/*   find_max_val.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/18 15:56:00 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/23 15:01:54 by afaugero         ###   ########.fr       */
+/*   Created: 2025/01/26 22:10:11 by afaugero          #+#    #+#             */
+/*   Updated: 2025/01/28 22:03:17 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../../push_swap.h"
 
-void	free_matrix(t_matrix *matrix, size_t index)
+int	find_max_val(t_stack *stack)
 {
-	while (index--)
-		free(matrix->data[index]);
-	free(matrix->data);
+	int	max;
+
+	if (!stack)
+		return (INT_MIN);
+	max = INT_MIN;
+	while (stack)
+	{
+		if (stack->value > max)
+			max = stack->value;
+		stack = stack->next;
+	}
+	return (max);
 }

@@ -1,20 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   errors.c                                           :+:      :+:    :+:   */
+/*   every.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/21 10:46:11 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/27 15:17:57 by afaugero         ###   ########.fr       */
+/*   Created: 2025/01/28 22:12:50 by afaugero          #+#    #+#             */
+/*   Updated: 2025/01/28 22:19:48 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../../push_swap.h"
 
-void	matrix_error(t_matrix *matrix)
+bool	every(char **data, size_t size, bool (*f)(char *))
 {
-	ft_putstr_fd("Error\n", 2);
-	free_matrix(matrix, matrix->size);
-	exit(EXIT_SUCCESS);
+	return (ft_every((void **)data, size, (bool (*)(void *))f));
 }

@@ -6,11 +6,11 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:28 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/27 15:21:52 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/28 22:32:52 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 static bool	is_digits(char *str)
 {
@@ -74,7 +74,7 @@ static char	**join_args(char **argv)
 	return (args);
 }
 
-static bool	check_dup(t_matrix *matrix)
+static bool	find_dup(t_matrix *matrix)
 {
 	size_t	i;
 	size_t	j;
@@ -105,18 +105,12 @@ void	parse(int argc, char **argv, t_matrix *matrix)
 	if (!matrix->data)
 		exit(EXIT_FAILURE);
 	matrix->size = matrix_len(matrix->data);
-	if (!ft_every((void **)matrix->data, matrix->size,
-			(bool (*)(void *))is_digits)
-			|| check_dup(matrix))
-	{
+	if (!every(matrix->data, matrix->size, is_digits) || find_dup(matrix))
 		matrix_error(matrix);
-	}
-	if (ft_is_sort((void **)matrix->data, matrix->size,
-			(int (*)(void *, void *))ft_strcmp))
+	if (is_sort(matrix->data, matrix->size, ft_strcmp))
 	{
 		free_matrix(matrix, matrix->size);
 		exit(EXIT_SUCCESS);
 	}
-	ft_foreach((void **)matrix->data, matrix->size,
-		(void (*)(void *))clean);
+	foreach(matrix->data, matrix->size, clean);
 }

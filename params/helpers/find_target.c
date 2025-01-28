@@ -6,11 +6,11 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/24 12:11:35 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/27 14:39:13 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/28 22:03:17 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../../push_swap.h"
 
 static t_stack	*find_min(t_stack *stack)
 {

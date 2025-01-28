@@ -6,7 +6,7 @@
 #    By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/16 16:50:54 by afaugero          #+#    #+#              #
-#    Updated: 2025/01/27 23:03:05 by afaugero         ###   ########.fr        #
+#    Updated: 2025/01/28 22:34:20 by afaugero         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,25 +23,29 @@ SRC = main \
 	  algos/helpers \
 	  algos/push_swap \
 	  algos/sort_three \
-	  parse \
-	  free \
-	  errors \
-	  utils/set_params \
-	  utils/find_cheapest \
-	  utils/find_target \
-	  utils/find_lowest \
-	  utils/find_median \
-	  utils/find_max_val \
-	  utils/update_params \
-	  utils/stack/stack_is_sorted \
-	  utils/stack/stack_add_back \
-	  utils/stack/stack_clear \
-	  utils/stack/stack_last \
-	  utils/stack/stack_new \
-	  utils/stack/stack_at \
-	  utils/stack/stack_find \
-	  utils/stack/stack_size \
-	  utils/stack/stack_sort \
+	  params/set_params \
+	  params/update_params \
+	  params/helpers/find_cheapest \
+	  params/helpers/find_lowest \
+	  params/helpers/find_max_val \
+	  params/helpers/find_median \
+	  params/helpers/find_target \
+	  parse/parse \
+	  parse/helpers/every \
+	  parse/helpers/foreach \
+	  parse/helpers/is_sort \
+	  stack/init_stack \
+	  stack/helpers/stack_add_back \
+	  stack/helpers/stack_at \
+	  stack/helpers/stack_clear \
+	  stack/helpers/stack_find \
+	  stack/helpers/stack_is_sorted \
+	  stack/helpers/stack_last \
+	  stack/helpers/stack_new \
+	  stack/helpers/stack_size \
+	  stack/helpers/stack_sort \
+	  utils/free_matrix \
+	  utils/matrix_errors \
 
 SRCS = $(addsuffix .c, ${SRC})
 

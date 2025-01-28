@@ -6,11 +6,11 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 22:12:34 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/27 22:13:05 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/28 22:03:17 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../../push_swap.h"
 
 static int cpm_int(int a, int b)
 {

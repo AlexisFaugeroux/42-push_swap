@@ -6,12 +6,11 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 16:49:50 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/27 01:51:05 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/28 21:04:17 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-#include <stdbool.h>
 
 void	set_size(t_stack *stack)
 {

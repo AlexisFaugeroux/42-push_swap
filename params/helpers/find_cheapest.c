@@ -1,29 +1,34 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   find_max_val.c                                     :+:      :+:    :+:   */
+/*   find_cheapest.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/26 22:10:11 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/26 22:12:42 by afaugero         ###   ########.fr       */
+/*   Created: 2025/01/24 20:42:04 by afaugero          #+#    #+#             */
+/*   Updated: 2025/01/28 22:03:17 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../../push_swap.h"
 
-int	find_max_val(t_stack *stack)
+t_stack	*find_cheapest(t_stack *stack)
 {
-	int	max;
+	t_stack 		*cheapest;
+	unsigned int	lowest;
 
-	if (!stack)
-		return (INT_MIN);
-	max = INT_MIN;
+	if (!stack || !stack)
+		return (NULL);
+	cheapest = stack;
+	lowest = stack->cost + stack->target->cost;
 	while (stack)
 	{
-		if (stack->value > max)
-			max = stack->value;
+		if (stack->cost + stack->target->cost + 1 < lowest)
+		{
+			cheapest = stack;
+			lowest = stack->cost + stack->target->cost + 1;
+		}
 		stack = stack->next;
 	}
-	return (max);
+	return (cheapest);
 }
