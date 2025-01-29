@@ -6,17 +6,19 @@
 #    By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/16 16:50:54 by afaugero          #+#    #+#              #
-#    Updated: 2025/01/28 22:34:20 by afaugero         ###   ########.fr        #
+#    Updated: 2025/01/29 17:55:56 by afaugero         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = libpush_swap.a
-LIBFT= libft/libft.a
+NAME = push_swap
+BONUS = checker
+LIBFT_DIR= libft/
 CC = gcc
-INCLUDES = includes
+INCLUDES = -L ./libft -lft
 
-SRC = main \
-	  actions/push \
+SRC_MAIN = main \
+
+SRC = actions/push \
 	  actions/rev_rotate \
 	  actions/rotate \
 	  actions/swap \
@@ -47,32 +49,42 @@ SRC = main \
 	  utils/free_matrix \
 	  utils/matrix_errors \
 
-SRCS = $(addsuffix .c, ${SRC})
+SRC_BONUS = bonus/checker_bonus \
 
+SRCS_MAIN = $(addsuffix .c, ${SRC_MAIN})
+SRCS = $(addsuffix .c, ${SRC})
+SRCS_BONUS = $(addsuffix .c, ${SRC_BONUS})
+
+OBJECTS_MAIN = $(SRCS_MAIN:.c=.o)
 OBJECTS = $(SRCS:.c=.o)
+OBJECTS_BONUS = $(SRCS_BONUS:.c=.o)
 
 CFLAGS = -Wall -Wextra -Werror
 
-all: makelib $(NAME)
+all: ${NAME}
 
 %.o: %.c
-	${CC} $(CFLAGS) -c $< -o $@ -I ${INCLUDES}
+	${CC} $(CFLAGS) -c $< -o $@
 
-$(NAME): $(OBJECTS)
-	cp ${LIBFT} ${NAME}
-	ar rcs $(NAME) $(OBJECTS)
+checker/%.o: checker/%.c
+	${CC} $(CFLAGS) -c $< -o $@
 
-makelib: 
-	make -C libft all
+$(NAME): ${OBJECTS_MAIN} $(OBJECTS)
+	make -C ${LIBFT_DIR} all
+	${CC} ${CFLAGS} $(OBJECTS_MAIN) ${OBJECTS} -o ${NAME} ${INCLUDES}
+
+bonus: ${OBJECTS} ${OBJECTS_BONUS}
+	make -C ${LIBFT_DIR} all
+	${CC} ${CFLAGS} ${OBJECTS} ${OBJECTS_BONUS} -o $(BONUS) ${INCLUDES}
 
 clean:
-	make -C libft clean
-	rm -f $(OBJECTS)
+	make -C ${LIBFT_DIR} clean
+	rm -f $(OBJECTS_MAIN) $(OBJECTS) ${OBJECTS_BONUS}
 
 fclean: clean
-	rm -f ${LIBFT}
-	rm -f $(NAME)
+	rm -f ${LIBFT_DIR}/libft.a
+	rm -f $(NAME) $(BONUS)
 
 re:	fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all bonus clean fclean re
