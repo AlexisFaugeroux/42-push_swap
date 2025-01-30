@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 22:12:34 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/28 22:03:17 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/31 15:38:38 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,8 @@ int	find_median(t_stack *stack)
 {
 	t_stack	*tmp_stack;
 	t_stack	*new_node;
-	t_stack	*median_node;
 	t_stack	*curr;
+	int		median;
 
 	if (!stack)
 		return (0);
@@ -43,6 +43,7 @@ int	find_median(t_stack *stack)
 		curr = curr->next;
 	}
 	stack_sort(&tmp_stack, cpm_int);
-	median_node = stack_at(tmp_stack, stack->size / 2);
-	return (stack_clear(&tmp_stack), median_node->value);
+	median = stack_at(tmp_stack, stack->size / 2)->value;
+	stack_clear(&tmp_stack);
+	return (median);
 }

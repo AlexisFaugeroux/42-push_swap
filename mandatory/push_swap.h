@@ -6,14 +6,14 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/28 22:32:01 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/31 15:56:06 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "libft/libft.h"
+# include "../libft/libft.h"
 
 typedef struct s_matrix
 {
@@ -33,7 +33,14 @@ typedef struct s_stack
 	struct s_stack	*next;
 }				t_stack;
 
-// actions
+// algos
+void	push_swap(t_stack **stack_a, t_stack **stack_b);
+void	sort_three(t_stack **stack);
+void	rotation(t_stack **cheapest, t_stack **stack_a, t_stack **stack_b);
+void	reverse_rotation(t_stack **cheapest, t_stack **stack_a, t_stack **stack_b);
+void	mix_rotation(t_stack **cheapest, t_stack **stack_a, t_stack **stack_b);
+
+// instructions
 void	sa(t_stack **stack);
 void	sb(t_stack **stack);
 void	ss(t_stack **stack_a, t_stack **stack_b);
@@ -45,13 +52,6 @@ void	rr(t_stack **stack_a, t_stack **stack_b);
 void	rra(t_stack **stack);
 void	rrb(t_stack **stack);
 void	rrr(t_stack **stack_a, t_stack **stack_b);
-
-// algos
-void	push_swap(t_stack **stack_a, t_stack **stack_b);
-void	sort_three(t_stack **stack);
-void	rotation(t_stack **cheapest, t_stack **stack_a, t_stack **stack_b);
-void	reverse_rotation(t_stack **cheapest, t_stack **stack_a, t_stack **stack_b);
-void	mix_rotation(t_stack **cheapest, t_stack **stack_a, t_stack **stack_b);
 
 // params
 int		find_median(t_stack *stack);

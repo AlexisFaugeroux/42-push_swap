@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 18:36:13 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/27 23:00:53 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/31 15:42:16 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,8 +55,6 @@ void	push_swap(t_stack **stack_a, t_stack **stack_b)
 		else
 			mix_rotation(&cheapest, stack_a, stack_b);
 		pa(stack_a, stack_b);
-		if (cheapest->is_max_val)
-			ra(stack_a);
 	}
 	sort(stack_a);
 }

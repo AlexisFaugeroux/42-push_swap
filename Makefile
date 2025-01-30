@@ -6,7 +6,7 @@
 #    By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/16 16:50:54 by afaugero          #+#    #+#              #
-#    Updated: 2025/01/29 17:55:56 by afaugero         ###   ########.fr        #
+#    Updated: 2025/01/31 16:00:12 by afaugero         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,42 +14,44 @@ NAME = push_swap
 BONUS = checker
 LIBFT_DIR= libft/
 CC = gcc
+CFLAGS = -Wall -Wextra -Werror
 INCLUDES = -L ./libft -lft
 
-SRC_MAIN = main \
+SRC_MAIN = mandatory/main \
 
-SRC = actions/push \
-	  actions/rev_rotate \
-	  actions/rotate \
-	  actions/swap \
-	  algos/helpers \
-	  algos/push_swap \
-	  algos/sort_three \
-	  params/set_params \
-	  params/update_params \
-	  params/helpers/find_cheapest \
-	  params/helpers/find_lowest \
-	  params/helpers/find_max_val \
-	  params/helpers/find_median \
-	  params/helpers/find_target \
-	  parse/parse \
-	  parse/helpers/every \
-	  parse/helpers/foreach \
-	  parse/helpers/is_sort \
-	  stack/init_stack \
-	  stack/helpers/stack_add_back \
-	  stack/helpers/stack_at \
-	  stack/helpers/stack_clear \
-	  stack/helpers/stack_find \
-	  stack/helpers/stack_is_sorted \
-	  stack/helpers/stack_last \
-	  stack/helpers/stack_new \
-	  stack/helpers/stack_size \
-	  stack/helpers/stack_sort \
-	  utils/free_matrix \
-	  utils/matrix_errors \
+SRC = mandatory/algos/push_swap \
+	  mandatory/algos/sort_three \
+	  mandatory/algos/helpers/rotations \
+	  mandatory/instructions/push \
+	  mandatory/instructions/rev_rotate \
+	  mandatory/instructions/rotate \
+	  mandatory/instructions/swap \
+	  mandatory/params/set_params \
+	  mandatory/params/update_params \
+	  mandatory/params/helpers/find_cheapest \
+	  mandatory/params/helpers/find_lowest \
+	  mandatory/params/helpers/find_max_val \
+	  mandatory/params/helpers/find_median \
+	  mandatory/params/helpers/find_target \
+	  mandatory/parse/parse \
+	  mandatory/parse/helpers/every \
+	  mandatory/parse/helpers/foreach \
+	  mandatory/parse/helpers/is_sort \
+	  mandatory/stack/init_stack \
+	  mandatory/stack/helpers/stack_add_back \
+	  mandatory/stack/helpers/stack_at \
+	  mandatory/stack/helpers/stack_clear \
+	  mandatory/stack/helpers/stack_find \
+	  mandatory/stack/helpers/stack_is_sorted \
+	  mandatory/stack/helpers/stack_last \
+	  mandatory/stack/helpers/stack_new \
+	  mandatory/stack/helpers/stack_size \
+	  mandatory/stack/helpers/stack_sort \
+	  mandatory/utils/free_matrix \
+	  mandatory/utils/matrix_errors \
 
 SRC_BONUS = bonus/checker_bonus \
+			bonus/parse_bonus \
 
 SRCS_MAIN = $(addsuffix .c, ${SRC_MAIN})
 SRCS = $(addsuffix .c, ${SRC})
@@ -59,7 +61,6 @@ OBJECTS_MAIN = $(SRCS_MAIN:.c=.o)
 OBJECTS = $(SRCS:.c=.o)
 OBJECTS_BONUS = $(SRCS_BONUS:.c=.o)
 
-CFLAGS = -Wall -Wextra -Werror
 
 all: ${NAME}
 
