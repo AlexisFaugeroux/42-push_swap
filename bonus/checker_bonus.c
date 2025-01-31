@@ -6,13 +6,12 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/29 17:48:41 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/31 17:57:51 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/31 22:11:07 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "./push_swap_bonus.h"
 
-// SI ON PASSE "" au checker il affiche error alors qu'il ne devrait rien afficher
 // Dans toutes les fonctions d'actions, virer les prints
 
 static bool	is_valid(char *action)
@@ -86,7 +85,7 @@ int	main(int argc, char **argv)
 	t_stack		*stack_b;
 	char *		instruction;
 
-	if (argc < 2)
+	if (argc < 2 || !argv[1][0])
 		exit(EXIT_SUCCESS);
 	parse_checker(argc, argv, &matrix);
 	stack_a = NULL;
