@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:28 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/28 22:32:52 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/31 17:50:12 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,10 +107,5 @@ void	parse(int argc, char **argv, t_matrix *matrix)
 	matrix->size = matrix_len(matrix->data);
 	if (!every(matrix->data, matrix->size, is_digits) || find_dup(matrix))
 		matrix_error(matrix);
-	if (is_sort(matrix->data, matrix->size, ft_strcmp))
-	{
-		free_matrix(matrix, matrix->size);
-		exit(EXIT_SUCCESS);
-	}
 	foreach(matrix->data, matrix->size, clean);
 }

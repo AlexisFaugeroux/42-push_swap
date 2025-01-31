@@ -6,11 +6,14 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/29 17:48:41 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/30 17:14:44 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/31 17:57:51 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "./push_swap_bonus.h"
+
+// SI ON PASSE "" au checker il affiche error alors qu'il ne devrait rien afficher
+// Dans toutes les fonctions d'actions, virer les prints
 
 static bool	is_valid(char *action)
 {
@@ -101,4 +104,3 @@ int	main(int argc, char **argv)
 	print_result(stack_a);
 	exit(EXIT_SUCCESS);
 }
-

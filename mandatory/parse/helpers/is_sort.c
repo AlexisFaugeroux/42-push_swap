@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/28 22:22:25 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/28 22:28:14 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/01/31 17:20:35 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,18 @@
 
 bool	is_sort(char **data, size_t	size, int (*cmp)(char const *, char const *))
 {
-	return (ft_is_sort((void **)data, size, (int (*)(void *, void *))cmp));
+	size_t	i;
+
+	if (!data || !cmp || !size)
+		return (false);
+	if (size == 1)
+		return (true);
+	i = 1;
+	while (i < size - 1)
+	{
+		if (cmp(data[i], data[i + 1]) > 0)
+			return (false);
+		i++;
+	}
+	return (true);
 }
