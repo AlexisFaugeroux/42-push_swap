@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/31 22:08:01 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/02/01 19:34:07 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	main(int argc, char **argv)
 	init_stack(&stack_a, &matrix);
 	if (!stack_is_sorted(stack_a))
 	{
-		if (stack_a->size == 3)
+		if (stack_a->size <= 3)
 			sort_three(&stack_a);
 		else
 			push_swap(&stack_a, &stack_b);

@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:55:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/31 17:17:43 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/02/01 18:11:42 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,8 @@ typedef struct s_stack
 void	push_swap(t_stack **stack_a, t_stack **stack_b);
 void	sort_three(t_stack **stack);
 void	rotation(t_stack **cheapest, t_stack **stack_a, t_stack **stack_b);
-void	reverse_rotation(t_stack **cheapest, t_stack **stack_a, t_stack **stack_b);
+void	reverse_rotation(t_stack **cheapest,
+			t_stack **stack_a, t_stack **stack_b);
 void	mix_rotation(t_stack **cheapest, t_stack **stack_a, t_stack **stack_b);
 
 // instructions
@@ -69,8 +70,10 @@ void	update_params(t_stack *stack_a, t_stack	*stack_b);
 // parse
 void	parse(int argc, char **argv, t_matrix *matrix);
 bool	every(char **data, size_t size, bool (*f)(char *));
-bool	is_sort(char **data, size_t	size, int (*cmp)(char const *, char const *));
+bool	is_sort(char **data, size_t	size,
+			int (*cmp)(char const *, char const *));
 void	foreach(char **data, size_t	size, void (*f)(char *));
+char	**join_args(char **argv);
 
 // stack
 void	init_stack(t_stack **stack_a, t_matrix *matrix);
@@ -82,9 +85,8 @@ void	stack_sort(t_stack **stack, int (*cmp)(int, int));
 t_stack	*stack_new(int value);
 t_stack	*stack_at(t_stack *stack, unsigned int nb);
 t_stack	*stack_find(t_stack *stack, unsigned int search,
-					  bool (*cmp)(int, int));
+			bool (*cmp)(int, int));
 t_stack	*stack_last(t_stack *stack);
-
 
 // utils
 void	free_matrix(t_matrix *matrix, size_t index);

@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/29 17:48:41 by afaugero          #+#    #+#             */
-/*   Updated: 2025/02/01 17:51:41 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/02/01 18:34:27 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,27 +41,27 @@ static void	exit_error(char *instruction, t_stack **stack_a, t_stack **stack_b)
 static void	perform(char *instruction, t_stack **stack_a, t_stack **stack_b)
 {
 	if (ft_strcmp(instruction, "sa\n") == 0)
-		sa(stack_a);
+		sa_checker(stack_a);
 	else if (ft_strcmp(instruction, "sb\n") == 0)
-		sb(stack_b);
+		sb_checker(stack_b);
 	else if (ft_strcmp(instruction, "ss\n") == 0)
-		ss(stack_a, stack_b);
+		ss_checker(stack_a, stack_b);
 	else if (ft_strcmp(instruction, "pa\n") == 0)
-		pa(stack_a, stack_b);
+		pa_checker(stack_a, stack_b);
 	else if (ft_strcmp(instruction, "pb\n") == 0)
-		pb(stack_a, stack_b);
+		pb_checker(stack_a, stack_b);
 	else if (ft_strcmp(instruction, "ra\n") == 0)
-		ra(stack_a);
+		ra_checker(stack_a);
 	else if (ft_strcmp(instruction, "rb\n") == 0)
-		rb(stack_b);
+		rb_checker(stack_b);
 	else if (ft_strcmp(instruction, "rr\n") == 0)
-		rr(stack_a, stack_b);
+		rr_checker(stack_a, stack_b);
 	else if (ft_strcmp(instruction, "rra\n") == 0)
-		rra(stack_a);
+		rra_checker(stack_a);
 	else if (ft_strcmp(instruction, "rrb\n") == 0)
-		rrb(stack_b);
+		rrb_checker(stack_b);
 	else if (ft_strcmp(instruction, "rrr\n") == 0)
-		rrr(stack_a, stack_b);
+		rrr_checker(stack_a, stack_b);
 	free(instruction);
 }
 

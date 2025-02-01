@@ -6,11 +6,29 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 17:54:41 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/27 19:06:47 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/02/01 18:28:35 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
+
+static void	move_to_next(t_stack **prev, t_stack **curr)
+{
+	*prev = *curr;
+	*curr = (*curr)->next;
+}
+
+static void	sort(t_stack **stack, t_stack **prev,
+					t_stack **curr, t_stack **next)
+{
+	if (*prev)
+		(*prev)->next = *next;
+	else
+		*stack = *next;
+	(*curr)->next = (*next)->next;
+	(*next)->next = *curr;
+	*prev = *next;
+}
 
 void	stack_sort(t_stack **stack, int (*cmp)(int, int))
 {
@@ -32,20 +50,11 @@ void	stack_sort(t_stack **stack, int (*cmp)(int, int))
 			next = curr->next;
 			if (cmp(curr->value, next->value) > 0)
 			{
-				if (prev)
-					prev->next = next;
-				else
-				 	*stack = next;
-				curr->next = next->next;
-				next->next = curr;
-				prev = next;
+				sort(stack, &prev, &curr, &next);
 				sorted = false;
 			}
 			else
-			{
-				prev = curr;
-				curr = curr->next;
-			}
+				move_to_next(&prev, &curr);
 		}
 	}
 }

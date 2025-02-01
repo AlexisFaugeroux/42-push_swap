@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/24 20:42:04 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/28 22:03:17 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/02/01 18:06:57 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 t_stack	*find_cheapest(t_stack *stack)
 {
-	t_stack 		*cheapest;
+	t_stack			*cheapest;
 	unsigned int	lowest;
 
 	if (!stack || !stack)

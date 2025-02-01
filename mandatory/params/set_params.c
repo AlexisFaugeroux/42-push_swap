@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 16:49:50 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/28 21:04:17 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/02/01 18:08:19 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,15 +74,16 @@ void	set_cost(t_stack *stack)
 
 	if (!stack)
 		return ;
-	while(stack)
+	while (stack)
 	{
 		cost = 0;
 		if (stack->position != 0)
 		{
 			if (stack->is_up_median)
-				cost = (stack->size / 2) - ((stack->size / 2) - stack->position);
+				cost = (stack->size / 2)
+					- ((stack->size / 2) - stack->position);
 			else
-			 	cost = stack->size - stack->position;
+				cost = stack->size - stack->position;
 		}
 		stack->cost = cost;
 		stack = stack->next;
@@ -95,7 +96,7 @@ void	set_is_max_val(t_stack *stack)
 
 	if (!stack)
 		return ;
-	max_val = find_max_val(stack);	
+	max_val = find_max_val(stack);
 	while (stack)
 	{
 		if (stack->value == max_val)

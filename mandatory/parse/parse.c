@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 17:06:28 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/31 17:50:12 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/02/01 19:26:47 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 static bool	is_digits(char *str)
 {
 	if (!str)
+		return (false);
+	if (ft_strlen(str) == 1 && (*str == '-' || *str == '+'))
 		return (false);
 	if (*str == '-' || *str == '+')
 		str++;
@@ -48,30 +50,6 @@ static void	clean(char *str)
 	len_src = ft_strlen(str + 1);
 	ft_memmove(str, str + 1, len_src);
 	str[len_src] = '\0';
-}
-
-static char	**join_args(char **argv)
-{
-	char	**args;
-	char	*join;
-	char	*tmp;
-	int		i;
-
-	if (!argv)
-		return (NULL);
-	i = 1;
-	tmp = ft_calloc(1, 1);
-	while (argv[i])
-	{
-		join = ft_strjoin(tmp, argv[i]);
-		free(tmp);
-		tmp = ft_strjoin(join, " ");
-		free(join);
-		i++;
-	}
-	args = ft_split(tmp, ' ');
-	free(tmp);
-	return (args);
 }
 
 static bool	find_dup(t_matrix *matrix)

@@ -6,11 +6,11 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/30 16:55:11 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/30 17:06:31 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/02/01 18:05:05 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./push_swap_bonus.h"
+#include "../push_swap_bonus.h"
 
 static bool	is_digits(char *str)
 {
@@ -48,30 +48,6 @@ static void	clean(char *str)
 	len_src = ft_strlen(str + 1);
 	ft_memmove(str, str + 1, len_src);
 	str[len_src] = '\0';
-}
-
-static char	**join_args(char **argv)
-{
-	char	**args;
-	char	*join;
-	char	*tmp;
-	int		i;
-
-	if (!argv)
-		return (NULL);
-	i = 1;
-	tmp = ft_calloc(1, 1);
-	while (argv[i])
-	{
-		join = ft_strjoin(tmp, argv[i]);
-		free(tmp);
-		tmp = ft_strjoin(join, " ");
-		free(join);
-		i++;
-	}
-	args = ft_split(tmp, ' ');
-	free(tmp);
-	return (args);
 }
 
 static bool	find_dup(t_matrix *matrix)

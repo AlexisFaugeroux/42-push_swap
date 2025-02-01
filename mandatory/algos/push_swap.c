@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 18:36:13 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/31 15:42:16 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/02/01 18:06:30 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,12 +30,11 @@ static void	sort(t_stack **stack_a)
 	t_stack	*lowest;
 
 	lowest = find_lowest(*stack_a);
-	while(lowest->is_up_median && lowest->position != 0)
+	while (lowest->is_up_median && lowest->position != 0)
 		ra(stack_a);
 	while (!lowest->is_up_median && lowest->position != 0)
 		rra(stack_a);
 }
-
 
 void	push_swap(t_stack **stack_a, t_stack **stack_b)
 {

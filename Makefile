@@ -6,7 +6,7 @@
 #    By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/16 16:50:54 by afaugero          #+#    #+#              #
-#    Updated: 2025/01/31 16:00:12 by afaugero         ###   ########.fr        #
+#    Updated: 2025/02/01 18:42:59 by afaugero         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -37,6 +37,7 @@ SRC = mandatory/algos/push_swap \
 	  mandatory/parse/helpers/every \
 	  mandatory/parse/helpers/foreach \
 	  mandatory/parse/helpers/is_sort \
+	  mandatory/parse/helpers/join_args \
 	  mandatory/stack/init_stack \
 	  mandatory/stack/helpers/stack_add_back \
 	  mandatory/stack/helpers/stack_at \
@@ -51,7 +52,11 @@ SRC = mandatory/algos/push_swap \
 	  mandatory/utils/matrix_errors \
 
 SRC_BONUS = bonus/checker_bonus \
-			bonus/parse_bonus \
+			bonus/instructions/push_bonus \
+			bonus/instructions/rev_rotate_bonus \
+			bonus/instructions/rotate_bonus \
+			bonus/instructions/swap_bonus \
+			bonus/parse/parse_bonus \
 
 SRCS_MAIN = $(addsuffix .c, ${SRC_MAIN})
 SRCS = $(addsuffix .c, ${SRC})

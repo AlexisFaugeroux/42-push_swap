@@ -6,13 +6,14 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/28 22:22:25 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/31 17:20:35 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/02/01 18:08:51 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-bool	is_sort(char **data, size_t	size, int (*cmp)(char const *, char const *))
+bool	is_sort(char **data, size_t	size,
+				int (*cmp)(char const *, char const *))
 {
 	size_t	i;
 
