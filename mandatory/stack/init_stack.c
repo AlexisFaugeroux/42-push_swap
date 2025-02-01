@@ -6,11 +6,24 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/28 21:58:54 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/28 21:59:41 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/02/01 17:08:19 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
+static void	int_error(t_matrix *matrix, t_stack **stack_a)
+{
+	stack_clear(stack_a);
+	matrix_error(matrix);
+}
+
+static void	alloc_error(t_matrix *matrix, size_t index, t_stack **stack_a)
+{
+	free_matrix(matrix, index);
+	stack_clear(stack_a);
+	exit(EXIT_FAILURE);
+}
 
 void	init_stack(t_stack **stack_a, t_matrix *matrix)
 {
@@ -25,13 +38,10 @@ void	init_stack(t_stack **stack_a, t_matrix *matrix)
 	{
 		nb = ft_atol(matrix->data[i]);
 		if (nb > INT_MAX || nb < INT_MIN)
-			matrix_error(matrix);
+			int_error(matrix, stack_a);
 		new_node = stack_new((int)nb);
 		if (!new_node)
-		{
-			free_matrix(matrix, i);
-			exit(EXIT_FAILURE);
-		}
+			alloc_error(matrix, i, stack_a);
 		stack_add_back(stack_a, new_node);
 		i++;
 	}

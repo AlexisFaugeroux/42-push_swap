@@ -6,20 +6,20 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 22:12:34 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/31 15:38:38 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/02/01 17:42:00 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-static int cpm_int(int a, int b)
+static int	cpm_int(int a, int b)
 {
 	if (a < b)
 		return (-1);
 	else if (a > b)
 		return (1);
 	else
-	 	return (0);
+		return (0);
 }
 
 int	find_median(t_stack *stack)

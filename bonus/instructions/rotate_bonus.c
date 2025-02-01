@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 22:14:01 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/31 22:20:15 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/02/01 17:31:48 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,5 +47,3 @@ void	rr_checker(t_stack **stack_a, t_stack **stack_b)
 	set_cost(*stack_a);
 	set_cost(*stack_b);
 }
-
-

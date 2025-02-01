@@ -6,36 +6,34 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/29 17:48:41 by afaugero          #+#    #+#             */
-/*   Updated: 2025/01/31 22:11:07 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/02/01 17:51:41 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "./push_swap_bonus.h"
 
-// Dans toutes les fonctions d'actions, virer les prints
-
 static bool	is_valid(char *action)
 {
 	if (ft_strcmp(action, "sa\n") == 0
 		|| ft_strcmp(action, "sb\n") == 0
-	 	|| ft_strcmp(action, "ss\n") == 0
-	 	|| ft_strcmp(action, "pa\n") == 0
-	 	|| ft_strcmp(action, "pb\n") == 0
-	 	|| ft_strcmp(action, "ra\n") == 0
-	 	|| ft_strcmp(action, "rb\n") == 0
-	 	|| ft_strcmp(action, "rr\n") == 0
-	 	|| ft_strcmp(action, "rra\n") == 0
-	 	|| ft_strcmp(action, "rrb\n") == 0
-	 	|| ft_strcmp(action, "rrr\n") == 0)
+		|| ft_strcmp(action, "ss\n") == 0
+		|| ft_strcmp(action, "pa\n") == 0
+		|| ft_strcmp(action, "pb\n") == 0
+		|| ft_strcmp(action, "ra\n") == 0
+		|| ft_strcmp(action, "rb\n") == 0
+		|| ft_strcmp(action, "rr\n") == 0
+		|| ft_strcmp(action, "rra\n") == 0
+		|| ft_strcmp(action, "rrb\n") == 0
+		|| ft_strcmp(action, "rrr\n") == 0)
 		return (true);
 	return (false);
 }
 
-static void	exit_error(char *instruction, t_stack *stack_a, t_stack *stack_b)
+static void	exit_error(char *instruction, t_stack **stack_a, t_stack **stack_b)
 {
 	ft_putstr_fd("Error\n", 2);
-	stack_clear(&stack_a);
-	stack_clear(&stack_b);
+	stack_clear(stack_a);
+	stack_clear(stack_b);
 	free(instruction);
 	exit(EXIT_SUCCESS);
 }
@@ -67,15 +65,16 @@ static void	perform(char *instruction, t_stack **stack_a, t_stack **stack_b)
 	free(instruction);
 }
 
-static void	print_result(t_stack *stack_a)
+static void	print_result(t_stack **stack_a, t_stack **stack_b)
 {
-	if (!stack_is_sorted(stack_a))
+	if (!stack_is_sorted(*stack_a))
 	{
 		ft_putstr_fd("KO\n", 2);
+		stack_clear(stack_a);
+		stack_clear(stack_b);
 		exit(EXIT_SUCCESS);
 	}
 	ft_putstr_fd("OK\n", 1);
-	stack_clear(&stack_a);
 }
 
 int	main(int argc, char **argv)
@@ -83,7 +82,7 @@ int	main(int argc, char **argv)
 	t_matrix	matrix;
 	t_stack		*stack_a;
 	t_stack		*stack_b;
-	char *		instruction;
+	char		*instruction;
 
 	if (argc < 2 || !argv[1][0])
 		exit(EXIT_SUCCESS);
@@ -95,11 +94,13 @@ int	main(int argc, char **argv)
 	while (instruction)
 	{
 		if (!is_valid(instruction))
-			exit_error(instruction, stack_a, stack_b);
+			exit_error(instruction, &stack_a, &stack_b);
 		perform(instruction, &stack_a, &stack_b);
 		instruction = get_next_line(0);
 	}
 	free(instruction);
-	print_result(stack_a);
+	print_result(&stack_a, &stack_b);
+	stack_clear(&stack_a);
+	stack_clear(&stack_b);
 	exit(EXIT_SUCCESS);
 }
